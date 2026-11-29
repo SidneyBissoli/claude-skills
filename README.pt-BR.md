@@ -9,6 +9,7 @@ referências que ela usa. A maioria está em português.
 
 | Skill | O que faz |
 |---|---|
+| [analise-acoes](analise-acoes/) | Análise rastreável de ações da B3, de compra e de venda, em três níveis: varredura do mercado, posicionamento rápido de uma ação e análise completa em sete sessões. Todo número tem fonte com URL e localizador ou sai do modelo, e subagentes independentes conferem o trabalho. É um método de trabalho, não recomendação de investimento. Veja no [README dela](analise-acoes/README.md) como esta cópia é mantida. |
 | [docx-revisao](docx-revisao/) | Revisa `.docx` no texto e nos comentários, sempre numa cópia: o texto vai pelo servidor MCP do Word; os comentários (ler, criar, levar para versões parecidas, reautorar) vão pelo motor OOXML próprio, que confere cada âncora antes de gravar. |
 | [docx-tabelas-validadas](docx-tabelas-validadas/) | Extrai para CSV as tabelas de anexos de pesquisa em `.docx`, lendo cada célula duas vezes por caminhos independentes e conferindo somas, marginais e base amostral antes de qualquer análise. |
 | [literature-review-academic-ptbr](literature-review-academic-ptbr/) | Revisões de literatura acadêmica em português para saúde coletiva, ciências sociais, metodologia e políticas públicas, com toda referência verificada (DOI, metadados) e nada inventado. |
@@ -18,7 +19,8 @@ referências que ela usa. A maioria está em português.
 
 [`scripts/`](scripts/) guarda utilitários compartilhados entre projetos, não é
 uma skill: `restore-libc.mjs` devolve os campos `libc` que o `npm install` no
-Windows apaga do `package-lock.json`.
+Windows apaga do `package-lock.json`; `sync-analise-acoes.ps1` copia a skill
+`analise-acoes` do lugar onde ela é trabalhada para este repositório.
 
 ## Como instalar uma skill
 

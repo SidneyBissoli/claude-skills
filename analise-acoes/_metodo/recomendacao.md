@@ -1,0 +1,11 @@
+# Regra de recomendação
+
+- Valor justo = média ponderada 25/50/25 dos cenários pessimista, base e otimista, com piso zero por cenário.
+- Preço-alvo de 12 meses = valor justo × (1 + Ke) − proventos de 12 meses.
+- Retorno esperado = (preço-alvo + proventos) ÷ cotação − 1.
+- COMPRA se o retorno superar o Ke em mais de 0,5 × volatilidade anualizada de 36 meses; VENDA se ficar abaixo do Ke por mais que isso; MANUTENÇÃO entre os dois.
+- Mostrar a recomendação sob as leituras alternativas da premissa decisiva e os gatilhos (valor justo, cotação, premissa) que a mudariam. Registrar premissa decisiva e gatilhos no `diario.md`, para o nível 1 seguinte.
+- Gatilhos: valor justo = cotação × (1 + Ke ± faixa) ÷ (1 + Ke); cotação = valor justo × (1 + Ke) ÷ (1 + Ke ± faixa); premissa decisiva = nível único nos três cenários, mantida a trajetória inicial aprovada, achado por bisseção num intervalo escrito no relatório; se nenhum nível do intervalo cruzar o limite, diga isso.
+- Os proventos se anulam no retorno esperado (retorno = valor justo × (1 + Ke) ÷ cotação − 1): a leitura alternativa de proventos (`coleta-e-definicoes.md`, proventos) muda só o preço-alvo. O relatório diz isso, sem tratá-la como leitura capaz de mudar a recomendação.
+- Leitura de venda líquida de imposto: quando a recomendação, principal ou sob uma leitura alternativa, for VENDA numa posição com preço médio abaixo da cotação, mostre também a regra com o custo de vender. Imposto por ação t = alíquota × (cotação − preço médio), com a alíquota da ficha e o preço médio do retrato da carteira (premissa própria, informado pelo usuário). Retorno de vender e reaplicar ao Ke = (1 − t ÷ cotação) × (1 + Ke) − 1. A VENDA se mantém líquida de imposto se o retorno esperado de manter ficar abaixo desse retorno por mais que a faixa. O relatório diz se a VENDA se mantém, sem trocar a recomendação principal, e diz que não aplicou a isenção mensal de vendas (depende das outras vendas do mês, que só o usuário conhece) nem o imposto que a venda futura também pagaria.
+- Confirmação da posição: pergunte pela regra da SKILL.md ("Carteira") quando a sessão tiver o usuário presente; sem resposta, ou em etapa sem parada, a leitura usa o retrato, e o relatório diz que a posição não foi confirmada.

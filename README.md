@@ -9,6 +9,7 @@ references it uses. Most skills are written in Brazilian Portuguese.
 
 | Skill | What it does |
 |---|---|
+| [analise-acoes](analise-acoes/) | Traceable analysis of B3 (Brazilian) stocks, for buying and selling, at three levels: a market scan, a quick position check and a full analysis in seven sessions. Every number has a source with URL and locator or comes out of the model, and independent subagents check the work. It is a working method, not investment advice. See [its README](analise-acoes/README.md) for how this copy is kept. |
 | [docx-revisao](docx-revisao/) | Reviews `.docx` files, both text and comments, always on a copy: text goes through the Word MCP server; comments (read, create, move between similar documents, re-author) go through its own OOXML engine, which checks every anchor before saving. |
 | [docx-tabelas-validadas](docx-tabelas-validadas/) | Extracts tables from `.docx` survey annexes to CSV, reading each cell twice by independent routes and checking sums, marginals and sample base before any analysis. |
 | [literature-review-academic-ptbr](literature-review-academic-ptbr/) | Academic literature reviews in Portuguese for public health, social sciences, methodology and public policy, with every reference verified (DOI, metadata) and nothing invented. |
@@ -18,7 +19,8 @@ references it uses. Most skills are written in Brazilian Portuguese.
 
 [`scripts/`](scripts/) holds utilities shared across projects, not a skill:
 `restore-libc.mjs` puts back the `libc` fields that `npm install` on Windows
-strips from `package-lock.json`.
+strips from `package-lock.json`; `sync-analise-acoes.ps1` copies the
+`analise-acoes` skill from where it is worked on into this repository.
 
 ## Installing a skill
 
