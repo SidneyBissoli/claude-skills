@@ -58,7 +58,7 @@ commit.
 - **Hooks in Claude Code:** a PostToolUse hook runs `ruff check --fix` and
   `ruff format` on every `.py` you Edit or Write, with the project's ruff
   config; fix whatever it reports back. It does not see shell edits: after
-  `sed`, heredocs or scripts, run `uv run ruff check --fix; uv run ruff format`
+  `sed`, heredocs or scripts, run `uv run python -m ruff check --fix; uv run python -m ruff format`
   yourself. After an Edit, Read before editing the same region again (the hook
   may have reflowed it). A PreToolUse hook blocks any path under a folder with a
   `.no-mcp` file: do not work around it.
@@ -131,10 +131,15 @@ Every change goes through this loop, in this order.
    `Returns`, `Raises` and an `Examples` section of doctests (they run in
    `pytest`). New public module → add it to `docs/reference.md` if it is not
    re-exported from the package root.
-5. **Test:** `uv run pytest`; one file: `uv run pytest tests/test_x.py`;
+5. **Test:** `uv run python -m pytest`; one file: `uv run python -m pytest tests/test_x.py`;
    one test: `-k name`; stop at first failure: `-x`.
-6. **Format, lint, type-check:** `uv run ruff check --fix`,
-   `uv run ruff format`, `uv run pyright`.
+6. **Format, lint, type-check:** `uv run python -m ruff check --fix`,
+   `uv run python -m ruff format`, `uv run python -m pyright`.
+   Tools are always run as `python -m <module>`, never by their console
+   script (`pytest.exe`, `pyright.exe`...): on a Windows machine with Smart
+   App Control on, those launchers are unsigned and get blocked (os error
+   4551), while `python -m` runs through the signed interpreter. Same result
+   everywhere else.
 7. **Gate** before every commit that touches code or `pyproject.toml`, from
    the package root: `bash ~/.claude/skills/python-package-dev/scripts/check.sh`
    (lock, ruff, pyright, pytest with coverage, `zensical build --strict`, `uv build`;

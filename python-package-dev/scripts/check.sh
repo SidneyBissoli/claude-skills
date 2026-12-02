@@ -23,12 +23,12 @@ uv sync --locked --quiet || status=1
 if declares ruff; then
   if [ $fix = 1 ]; then
     step "ruff (rewriting)"
-    uv run --no-sync ruff check --fix || status=1
-    uv run --no-sync ruff format || status=1
+    uv run --no-sync python -m ruff check --fix || status=1
+    uv run --no-sync python -m ruff format || status=1
   else
     step "ruff check + format --check"
-    uv run --no-sync ruff check || { echo "   -> run with --fix or: uv run ruff check --fix"; status=1; }
-    uv run --no-sync ruff format --check || { echo "   -> run with --fix or: uv run ruff format"; status=1; }
+    uv run --no-sync python -m ruff check || { echo "   -> run with --fix or: uv run python -m ruff check --fix"; status=1; }
+    uv run --no-sync python -m ruff format --check || { echo "   -> run with --fix or: uv run python -m ruff format"; status=1; }
   fi
 else
   skip "ruff" "ruff not in pyproject.toml"
@@ -36,7 +36,7 @@ fi
 
 if declares pyright; then
   step "pyright"
-  uv run --no-sync pyright || status=1
+  uv run --no-sync python -m pyright || status=1
 else
   skip "pyright" "pyright not in pyproject.toml"
 fi
@@ -44,10 +44,10 @@ fi
 if declares pytest; then
   if declares pytest-cov; then
     step "pytest with coverage (threshold from [tool.coverage.report])"
-    uv run --no-sync pytest --cov || status=1
+    uv run --no-sync python -m pytest --cov || status=1
   else
     step "pytest"
-    uv run --no-sync pytest || status=1
+    uv run --no-sync python -m pytest || status=1
   fi
 else
   skip "pytest" "pytest not in pyproject.toml"
@@ -59,12 +59,12 @@ if [ $quick = 0 ]; then
   if [ -f mkdocs.yml ] || [ -f zensical.toml ]; then
     if declares zensical; then
       step "zensical build --strict"
-      uv run --no-sync zensical build --strict || status=1
+      uv run --no-sync python -m zensical build --strict || status=1
     elif declares mkdocs-material || declares mkdocs; then
       step "mkdocs build --strict"
       # No --quiet: in mkdocs 1.6.1 it drops warnings before strict mode
       # counts them, so a broken link exits 0 (measured 2026-11-03).
-      NO_MKDOCS_2_WARNING=1 uv run --no-sync mkdocs build --strict || status=1
+      NO_MKDOCS_2_WARNING=1 uv run --no-sync python -m mkdocs build --strict || status=1
     else
       skip "docs" "neither zensical nor mkdocs in pyproject.toml"
     fi

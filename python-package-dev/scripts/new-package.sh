@@ -55,12 +55,12 @@ uv sync
 if [ "$do_git" = 1 ]; then
   git init -q -b main
   git add -A
-  uv run pre-commit install
+  uv run python -m pre_commit install
   # Hooks may fix files on the first pass (end of file, ruff); the second
   # pass must be clean. The commit then runs them once more through git.
-  if ! uv run pre-commit run --all-files; then
+  if ! uv run python -m pre_commit run --all-files; then
     git add -A
-    uv run pre-commit run --all-files
+    uv run python -m pre_commit run --all-files
   fi
   git add -A
   git commit -q -m "chore: initial package skeleton from the python-package template"

@@ -83,7 +83,7 @@ user, function name first, issue/PR at the end: `` - `read_sim()` accepts
    empty `## [Unreleased]` above it, update the compare links at the bottom if
    the file has them.
 4. `bash ~/.claude/skills/python-package-dev/scripts/check.sh` clean, plus
-   the integration tests: `<PKG>_INTEGRATION=true uv run pytest -m integration`.
+   the integration tests: `<PKG>_INTEGRATION=true uv run python -m pytest -m integration`.
 5. Commit `chore: release vX.Y.Z` through a PR; merge first.
 6. **On the user's go-ahead**, tag the merged commit and push the tag:
    `git tag vX.Y.Z && git push origin vX.Y.Z` — `release.yaml` publishes.
