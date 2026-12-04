@@ -14,6 +14,7 @@ adapt it rather than copy it blindly.
 7. cpp11
 8. Tidy evaluation inside packages
 9. Things that date a package (avoid)
+10. README
 
 ## 1. Errors, warnings, messages
 
@@ -267,3 +268,32 @@ responsible for argument checking so error messages stay in cli style.
 | `@return` | `@returns` |
 | Travis / AppVeyor | GitHub Actions with `r-lib/actions` |
 | `%>%` | native `|>` |
+
+## 10. README
+
+The README is the front door for people, for package indexes and for search.
+Write it for someone who has never heard of the package.
+
+- **Two files, same content.** `README.Rmd` (rendered to `README.md`) in English (the default page)
+  and `README.pt-BR.md` in Portuguese. Right after the badges, each links to
+  the other with an ABSOLUTE GitHub URL
+  (`https://github.com/<owner>/<pkg>/blob/<branch>/README.pt-BR.md`):
+  a relative link breaks on CRAN. Add `^README\.pt-BR\.md$` to `.Rbuildignore`; the Portuguese page is plain Markdown, kept in step with the English one by hand.
+- **No history in the text.** Never "since 0.3.0", "new in v1.2", "Phase 2",
+  "measured on 2026-01-15" or a session number. Keep the numbers, drop the
+  dates; history lives in `NEWS.md` and git. The same applies to every text the
+  package shows users (help pages, error messages, vignettes).
+- **Order.** Title that says what it is; one paragraph on the problem and who
+  it is for; an "independent project" notice when the data belong to a public
+  agency; a few badges; a table of contents when long; examples run against
+  the live source with real output; installation with prerequisites; usage;
+  data provenance and license; built with; development and tests;
+  contributing; license.
+- **Only what exists.** Install from the channel that exists today (GitHub
+  until the CRAN release is out). If the README cites a license file, the
+  file exists.
+- **Say the source language.** When filter values are in Portuguese (state
+  names, categories), the English README says so and gives the exact
+  spelling the functions expect.
+- **No implementation detail** (internal field names, request sizes, test
+  file names): that belongs in vignettes or code comments.

@@ -109,7 +109,7 @@ task. Each of those is a separate, user-approved change, in its own commit.
 
 | Topic | Decision |
 |---|---|
-| Language | Code, roxygen, error messages, NEWS, commit messages (Conventional Commits) in **English**. README.Rmd in English; Portuguese page in **README.pt-BR.md** linked from the top of README ("Leia em português"). |
+| Language | Code, roxygen, error messages, NEWS, commit messages (Conventional Commits) in **English**. README.Rmd in English; Portuguese page in **README.pt-BR.md** linked from the top of README ("Leia em português"). Absolute links both ways, no version or date history in the text: `references/conventions.md` §10. |
 | Target | GitHub with **CRAN-ready discipline**: `R CMD check --as-cran` clean (0 errors, 0 warnings, ideally 0 notes), valid URLs, runnable examples, data under 5 MB, `Language: en-US`. Submitting to CRAN is the user's call, never yours. |
 | Style | Native pipe `|>` only; `stringr::str_c()` over `paste0()` when stringr is already a dependency; `pkg::fun()` fully qualified; 80 columns; **Air** (`air.toml`) + **lintr** (`.lintr`) + spelling (`inst/WORDLIST`). |
 | Errors | `cli::cli_abort()` / `cli_warn()` / `cli_inform()` with `{.arg}`, `{.cls}`, `{.fn}` markup, `call = caller_env()` propagation and a `class = "<pkg>_error_*"`. Never `stop(paste(...))`. |

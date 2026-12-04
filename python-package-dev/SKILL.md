@@ -73,7 +73,7 @@ commit.
 
 | Topic | Decision |
 |---|---|
-| Language | Code, docstrings, errors, CHANGELOG, commits (Conventional Commits) in **English**. `README.md` in English with "Leia em português" linking **README.pt-BR.md**. |
+| Language | Code, docstrings, errors, CHANGELOG, commits (Conventional Commits) in **English**. `README.md` in English with "Leia em português" linking **README.pt-BR.md**. Absolute links both ways, no version or date history in the text: `references/conventions.md` §10. |
 | Layout | `src/<import_name>/`, `py.typed`, tests in `tests/`, docs in `docs/`. Distribution name lowercase with hyphens; import name with underscores. |
 | Build | `uv_build`; static `version` in `pyproject.toml`; `__version__` from `importlib.metadata`. Dev versions end in `.dev0`. |
 | Python | Minimum 3.11 unless a dependency forces more; CI from the minimum to 3.13 on Ubuntu and Windows. |
