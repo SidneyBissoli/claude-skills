@@ -39,8 +39,9 @@ else
 fi
 
 # Opt-in signal is `spelling` declared in DESCRIPTION (use_spell_check() does
-# that), not inst/WORDLIST alone: healthbR keeps a WORDLIST only for CRAN's
-# DESCRIPTION check and never adopted full-docs spelling.
+# that), not inst/WORDLIST alone: a WORDLIST can exist only for CRAN's
+# DESCRIPTION check (healthbR until it opts in), and adopting spelling is a
+# separate, owner-approved change.
 if grep -qw spelling DESCRIPTION; then
   step "spelling"
   Rscript -e 'w <- spelling::spell_check_package(); print(w); if (nrow(w) > 0) quit(status = 1)' || status=1

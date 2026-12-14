@@ -163,7 +163,8 @@ Every change goes through this loop, in this order.
    from the package root:
    `bash ~/.claude/skills/r-package-dev/scripts/check.sh` (document, format
    check, lint, spelling, tests, `rcmdcheck --as-cran`). Steps whose tool
-   config is absent (no `air.toml`, no `.lintr`, no WORDLIST) are skipped, so
+   opt-in is absent (no `air.toml`, no `.lintr`, no `spelling` in
+   DESCRIPTION, which `usethis::use_spell_check()` adds) are skipped, so
    it works on the existing packages too. A NOTE is a bug unless you can
    explain it.
 8. **NEWS.md** bullet under `# pkgname (development version)` for every
